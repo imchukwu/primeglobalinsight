@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Prime Global Insights</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter for better typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom styles for gradients */
+        .bg-hero-gradient {
+            background: linear-gradient(to right, #2563eb, #ef4444);
+        }
+        .bg-contact-banner {
+            background: linear-gradient(to right, #2563eb, #ef4444); /* Specific gradient for contact page banner */
+        }
+        /* Dropdown specific styles */
+        .dropdown-menu {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+        }
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Active navigation link style */
+        .active-nav-link {
+            color: #2563eb !important; /* Tailwind's blue-600 */
+            font-weight: 600; /* Semi-bold */
+        }
+        html {
+            scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+     <!-- Header Section -->
+    <header class="bg-white shadow-md">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center rounded-lg">
+            <div class="rounded-lg">
+                <a href="index.html">
+                    <img src="images/logo-white.png" alt="Prime Global Insights Logo" class="h-10 rounded-lg">
+                </a>
+            </div>
+            <ul class="hidden md:flex space-x-8 nav-links-container rounded-lg">
+                <li><a href="about.html" class="text-gray-600 hover:text-blue-600 transition duration-300 rounded-lg">About Us</a></li>
+
+                <!-- Our Approach Dropdown -->
+                <li class="relative dropdown group rounded-lg">
+                    <a href="approach.html" class="text-gray-600 hover:text-blue-600 transition duration-300 flex items-center rounded-lg">
+                        Our Approach
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </a>
+                    <ul class="dropdown-menu absolute left-0 mt-2 w-max min-w-[200px] bg-white border border-gray-200 rounded-md shadow-lg py-2 z-20 rounded-lg">
+                        <li><a href="approach.html#research-solutions" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Research Solutions</a></li>
+                        <li><a href="approach.html#research-modes" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Research Modes</a></li>
+                        <li><a href="approach.html#cati" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">CATI</a></li>
+                        <li><a href="approach.html#capi" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">CAPI</a></li>
+                        <li><a href="approach.html#sms" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">SMS Surveys</a></li>
+                        <li><a href="approach.html#online-data" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Online Data Collection</a></li>
+                        <li><a href="approach.html#quality" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Quality Assurance</a></li>
+                    </ul>
+                </li>
+
+                <!-- Our Services Dropdown -->
+                <li class="relative dropdown group rounded-lg">
+                    <a href="services.html" class="text-gray-600 hover:text-blue-600 transition duration-300 flex items-center rounded-lg">
+                        Our Services
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </a>
+                    <ul class="dropdown-menu absolute left-0 mt-2 w-max min-w-[250px] bg-white border border-gray-200 rounded-md shadow-lg py-2 z-20 rounded-lg">
+                        <li><a href="services.html#brand-tracking" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Brand Tracking</a></li>
+                        <li><a href="services.html#concept-testing" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Concept Testing</a></li>
+                        <li><a href="services.html#customer-satisfaction" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Customer Satisfaction</a></li>
+                        <li><a href="services.html#advertising" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Advertising Testing</a></li>
+                        <li><a href="services.html#market-tracking" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Market Tracking</a></li>
+                        <li><a href="services.html#product-development" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">New Product Development</a></li>
+                        <li><a href="services.html#employee-satisfaction" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Employee Satisfaction</a></li>
+                        <li><a href="services.html#usage-habit" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Usage & Habit Studies</a></li>
+                        <li><a href="services.html#pricing" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Pricing Test</a></li>
+                        <li><a href="services.html#transcription" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Transcription/Translation</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="coverage.html" class="text-gray-600 hover:text-blue-600 transition duration-300 rounded-lg">Coverage</a></li>
+                <li><a href="media_news.html" class="text-gray-600 hover:text-blue-600 transition duration-300 rounded-lg">Media/News</a></li>
+                <!-- <li><a href="contact.html" class="text-gray-600 hover:text-blue-600 transition duration-300 rounded-lg">Contact</a></li> -->
+            </ul>
+            <a href="contact.html">
+                <button class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300 shadow-md">
+                    Contact
+                </button>
+            </a>
+        </nav>
+    </header>
+
+    <!-- Contact Page Hero/Banner Section -->
+    <section class="py-20 bg-contact-banner text-white text-center rounded-lg">
+        <div class="container mx-auto px-4 rounded-lg">
+            <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-4 rounded-lg">
+                Get in Touch
+            </h1>
+            <p class="text-lg md:text-xl max-w-2xl mx-auto rounded-lg">
+                We're here to answer your questions and help you transform your business.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Content Section -->
+    <section class="py-20 bg-white rounded-lg">
+        <div class="container mx-auto px-4 max-w-6xl rounded-lg">
+
+            <!-- Introduction to Contact -->
+            <div class="bg-gray-50 p-8 md:p-12 rounded-lg shadow-lg mb-12 text-center rounded-lg">
+                <h2 class="text-3xl font-bold mb-4 text-blue-700 rounded-lg">Connect With Prime Global Insights</h2>
+                <p class="text-lg text-gray-700 leading-relaxed rounded-lg">
+                    Whether you have a question about our services, need a custom research proposal, or just want to say hello, we'd love to hear from you. Fill out the form below or use the contact details provided.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 rounded-lg">
+                <!-- Contact Information -->
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition duration-300 rounded-lg">
+                    <h3 class="text-3xl font-bold mb-6 text-blue-700 rounded-lg">Our Contact Details</h3>
+                    <div class="space-y-6 rounded-lg">
+                        <div class="flex items-start rounded-lg">
+                            <svg class="w-8 h-8 text-blue-600 mr-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path></svg>
+                            <div>
+                                <h4 class="font-semibold text-xl text-gray-800 mb-1 rounded-lg">Our Office</h4>
+                                <p class="text-gray-700 rounded-lg">123 Market Street, Victoria Island, Lagos, Nigeria</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start rounded-lg">
+                            <svg class="w-8 h-8 text-blue-600 mr-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path></svg>
+                            <div>
+                                <h4 class="font-semibold text-xl text-gray-800 mb-1 rounded-lg">Email Us</h4>
+                                <p class="text-gray-700 rounded-lg">info@primeglobalinsights.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start rounded-lg">
+                            <svg class="w-8 h-8 text-blue-600 mr-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.774a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path></path></svg>
+                            <div>
+                                <h4 class="font-semibold text-xl text-gray-800 mb-1 rounded-lg">Call Us</h4>
+                                <p class="text-gray-700 rounded-lg">+234 (0) 123 456 7890</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-10 rounded-lg">
+                        <h3 class="text-3xl font-bold mb-4 text-blue-700 rounded-lg">Find Us on the Map</h3>
+                        <div class="bg-gray-200 h-64 w-full rounded-lg overflow-hidden shadow-md rounded-lg">
+                            <!-- Placeholder for Google Map or image -->
+                            <img src="https://placehold.co/600x400/E0F2F7/2563EB?text=Map+Location" alt="Map Location" class="w-full h-full object-cover rounded-lg">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition duration-300 rounded-lg">
+                    <h3 class="text-3xl font-bold mb-6 text-blue-700 rounded-lg">Send Us a Message</h3>
+                    <form action="#" method="POST" class="space-y-6 rounded-lg">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1 rounded-lg">Your Name</label>
+                            <input type="text" id="name" name="name" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 rounded-lg" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1 rounded-lg">Email Address</label>
+                            <input type="email" id="email" name="email" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 rounded-lg" placeholder="you@example.com">
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-700 mb-1 rounded-lg">Subject</label>
+                            <input type="text" id="subject" name="subject" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 rounded-lg" placeholder="Inquiry about services">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1 rounded-lg">Your Message</label>
+                            <textarea id="message" name="message" rows="6" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 rounded-lg" placeholder="Type your message here..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition duration-300 shadow-md font-semibold rounded-lg">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- Call to Action Section (a5.png - bottom part) -->
+    <section class="py-20 bg-hero-gradient text-white text-center rounded-lg">
+        <div class="container mx-auto px-4 rounded-lg">
+            <h2 class="text-4xl font-bold mb-6 rounded-lg">
+                Ready to Transform Your Business with Data-Driven Insights?
+            </h2>
+            <p class="text-lg max-w-3xl mx-auto mb-12 rounded-lg">
+                Partner with Prime Global Insights to unlock the power of comprehensive market research and make
+                informed decisions that drive growth across African markets.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-4 rounded-lg">
+                <a href="contact.html">
+                    <button class="bg-white text-blue-600 px-8 py-3 rounded-lg hover:bg-gray-100 transition duration-300 shadow-lg flex items-center justify-center rounded-lg">
+                        Get Started Today
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                </a>
+                <a href="approach.html">
+                    <button class="bg-transparent border border-white text-white px-8 py-3 rounded-lg hover:bg-white hover:text-blue-600 transition duration-300 shadow-lg rounded-lg">
+                        Learn More
+                    </button>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section (Same as homepage) -->
+    <footer class="bg-gray-800 text-gray-300 py-16 rounded-lg">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12 rounded-lg">
+            <!-- Company Info -->
+            <div class="rounded-lg">
+                <a href="index.html">
+                    <img src="images/logo-white.png" alt="Prime Global Insights Logo" class="h-10 rounded-lg">
+                </a>
+                <p class="text-gray-400 mb-4 rounded-lg">
+                    Your trusted market research partner in Africa, delivering accurate, actionable, and
+                    industry-leading insights across the continent.
+                </p>
+                <div class="flex items-center mb-2 rounded-lg">
+                    <svg class="w-5 h-5 text-gray-400 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path></svg>
+                    <span>Lagos, Nigeria</span>
+                </div>
+                <div class="flex items-center mb-2 rounded-lg">
+                    <svg class="w-5 h-5 text-gray-400 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path></svg>
+                    <span>info@primeglobalinsights.com</span>
+                </div>
+                <div class="flex items-center rounded-lg">
+                    <svg class="w-5 h-5 text-gray-400 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.774a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path></svg>
+                    <span>+234 (0) 123 456 7890</span>
+                </div>
+            </div>
+
+      
+            <!-- Our Services Links -->
+            <div class="rounded-lg">
+                <h3 class="text-white font-semibold mb-4 rounded-lg">Our Services</h3>
+                <ul class="space-y-2 rounded-lg">
+                    <li><a href="service.html#brand-tracking" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Brand Tracking</a></li>
+                    <li><a href="service.html#concept-testing" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Concept Testing</a></li>
+                    <li><a href="service.html#customer-satisfaction" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Customer Satisfaction</a></li>
+                    <li><a href="service.html#advertising-testing" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Advertising Testing</a></li>
+                    <li><a href="service.html#market-tracking" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Market Tracking</a></li>
+                    <li><a href="service.html#new-product-development" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">New Product Development</a></li>
+                    <li><a href="service.html#employee-satisfaction" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Employee Satisfaction</a></li>
+                    <li><a href="service.html#usage-habit-studies" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Usage & Habit Studies</a></li>
+                    <li><a href="service.html#pricing-test" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Pricing Test</a></li>
+                    <li><a href="service.html#transcription-translation" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Transcription/Translation</a></li>
+                </ul>
+            </div>
+
+            <!-- Our Approach Links -->
+            <div class="rounded-lg">
+                <h3 class="text-white font-semibold mb-4 rounded-lg">Our Approach</h3>
+                <ul class="space-y-2 rounded-lg">
+                    <li><a href="approach.html#research-solutions" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Research Solutions</a></li>
+                    <li><a href="approach.html#research-modes" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Research Modes</a></li>
+                    <li><a href="approach.html#cati" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">CATI</a></li>
+                    <li><a href="approach.html#capi" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">CAPI</a></li>
+                    <li><a href="approach.html#sms-surveys" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">SMS Surveys</a></li>
+                    <li><a href="approach.html#online-data-collection" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Online Data Collection</a></li>
+                    <li><a href="approach.html#quality-assurance" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Quality Assurance</a></li>
+                </ul>
+            </div>
+
+            <!-- Connect With Us & Request Quote -->
+            <div class="rounded-lg">
+                <h3 class="text-white font-semibold mb-4 rounded-lg">Connect With Us</h3>
+                <p class="text-gray-400 mb-4 rounded-lg">
+                    Stay updated with the latest market insights and research trends across Africa.
+                </p>
+                <div class="flex space-x-4 mb-6 rounded-lg">
+                    <!-- Social Media Icons (placeholders) -->
+                    <a href="#" class="w-10 h-10 bg-gray-700 text-gray-300 flex items-center justify-center rounded-full hover:bg-blue-600 transition duration-300 rounded-lg">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 0C4.477 0 0 4.477 0 10c0 4.991 3.656 9.126 8.438 9.879V13.879H6.843v-3.238h1.595V8.58c0-1.674.964-2.585 2.516-2.585.751 0 1.55.134 1.55.134v1.706h-.869c-.838 0-1.1.52-1.1 1.058v1.272h1.905l-.305 3.238h-1.6V19.88C16.344 19.126 20 14.991 20 10c0-5.523-4.477-10-10-10z" clip-rule="evenodd"></path></svg>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-gray-700 text-gray-300 flex items-center justify-center rounded-full hover:bg-blue-600 transition duration-300 rounded-lg">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M16.345 3.107a4.986 4.986 0 00-3.466-1.077c-1.748 0-3.267.896-4.053 2.518-.465.98-.67 2.08-.67 3.313 0 3.737 2.217 6.183 5.483 6.183 2.112 0 3.518-.945 3.518-2.618 0-1.125-.632-1.928-1.703-2.315-.818-.32-2.112-.676-2.112-.676s.484-1.385.484-2.174c0-.75-.386-1.517-1.125-1.517-.615 0-1.025.438-1.025 1.157 0 .807.41 1.48.91 2.227l.175.29c-.066.02-.127.03-.191.04-.61.16-.948.51-.948.51s-.363-.78-.363-1.63c0-1.1.72-2.03 2.15-2.03 1.05 0 1.95.73 1.95 2.22 0 1.63-.59 2.52-2.33 2.52-1.378 0-2.34-1.1-2.34-2.56 0-.85.34-1.44.82-1.8.48-.36.79-.47.98-.56.63-.16 1.09-.27 1.09-.27s-1.01-.06-1.89.41-1.34 1.3-1.34 2.87c0 1.1.28 2.06.85 2.76.57.7 1.53 1.07 2.75 1.07 2.06 0 3.42-1.22 3.42-3.13 0-1.53-.87-2.33-2.22-2.73z"></path></svg>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-gray-700 text-gray-300 flex items-center justify-center rounded-full hover:bg-blue-600 transition duration-300 rounded-lg">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.632 5.093c.27.27.42.637.42 1.026v9.762c0 .389-.15.756-.42 1.026-.27.27-.637.42-1.026.42H3.394c-.389 0-.756-.15-1.026-.42-.27-.27-.42-.637-.42-1.026V6.119c0-.389.15-.756.42-1.026.27-.27.637-.42 1.026-.42h13.212c.389 0 .756.15 1.026.42zM10 8.019a2 2 0 100 4 2 2 0 000-4z"></path></svg>
+                    </a>
+                </div>
+                <a href="contact.html">
+                    <button class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300 shadow-md">
+                        Request Quote
+                    </button>
+                </a>
+            </div>
+        </div>
+
+
+        <div class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-500 text-sm rounded-lg">
+            &copy; 2025 Prime Global Insights. All rights reserved.
+            <div class="mt-4 space-x-4 rounded-lg">
+                <a href="#" class="hover:text-white transition duration-300 rounded-lg">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition duration-300 rounded-lg">Terms of Service</a>
+                <a href="#" class="hover:text-white transition duration-300 rounded-lg">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Handle active navigation link on click
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinksContainer = document.querySelector('.nav-links-container');
+            if (navLinksContainer) {
+                navLinksContainer.addEventListener('click', function(event) {
+                    const target = event.target.closest('a');
+                    if (target && target.closest('li') && !target.closest('.dropdown-menu')) {
+                        // Remove active class from all links
+                        navLinksContainer.querySelectorAll('a').forEach(link => {
+                            link.classList.remove('active-nav-link');
+                        });
+
+                        // Add active class to the clicked link
+                        target.classList.add('active-nav-link');
+                    } else if (target && target.closest('.dropdown-menu')) {
+                        // If a dropdown item is clicked, also highlight its parent dropdown toggle
+                        navLinksContainer.querySelectorAll('a').forEach(link => {
+                            link.classList.remove('active-nav-link');
+                        });
+                        const parentDropdownToggle = target.closest('.dropdown').querySelector('a');
+                        if (parentDropdownToggle) {
+                             parentDropdownToggle.classList.add('active-nav-link');
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Global Insights</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter for better typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom styles for gradients and specific elements */
+        .bg-hero-gradient {
+            background: linear-gradient(to right, #2563eb, #ef4444); /* Original CTA gradient */
+        }
+        .bg-about-gradient {
+            background: linear-gradient(to right, #2563eb, #ef4444); /* Same gradient for About Us */
+        }
+
+        /* Slider specific styles */
+        .slide {
+            transition: opacity 1s ease-in-out;
+        }
+        .slide.hidden {
+            opacity: 0;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .slide.active {
+            opacity: 1;
+            position: relative; /* Keep active slide in flow for height */
+        }
+
+        /* Custom styles for navigation dots */
+        .dot {
+            height: 12px;
+            width: 12px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .dot.active {
+            background-color: white;
+        }
+
+        /* Dropdown specific styles */
+        .dropdown-menu {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+        }
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Keyframe for text animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        /* Slider Text Content specific styles */
+        .text-slide {
+            position: absolute; /* Stack them on top of each other */
+            inset: 0; /* Cover the parent slider-text-content area */
+            display: flex; /* Keep content centered within the slide */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none; /* Make non-active slides unclickable */
+            transition: opacity 1s ease-in-out; /* Smooth transition for text fade */
+            text-align: center; /* Ensure text is centered horizontally */
+        }
+        .text-slide.active-text-content {
+            opacity: 1;
+            pointer-events: auto; /* Make active slide clickable */
+        }
+
+        /* Active navigation link style */
+        .active-nav-link {
+            color: #2563eb !important; /* Tailwind's blue-600 */
+            font-weight: 600; /* Semi-bold */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header Section -->
+    <header class="bg-white shadow-md">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center rounded-lg">
+            <div class="rounded-lg">
+                <a href="index.html">
+                    <img src="images/logo-white.png" alt="Prime Global Insights Logo" class="h-10 rounded-lg">
+                </a>
+            </div>
+            <ul class="hidden md:flex space-x-8 nav-links-container rounded-lg">
+                <li><a href="about.html" class="text-gray-600 hover:text-blue-600 transition duration-300 rounded-lg">About Us</a></li>
+
+                <!-- Our Approach Dropdown -->
+                <li class="relative dropdown group rounded-lg">
+                    <a href="approach.html" class="text-gray-600 hover:text-blue-600 transition duration-300 flex items-center rounded-lg">
+                        Our Approach
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </a>
+                    <ul class="dropdown-menu absolute left-0 mt-2 w-max min-w-[200px] bg-white border border-gray-200 rounded-md shadow-lg py-2 z-20 rounded-lg">
+                        <li><a href="approach.html#research-solutions" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Research Solutions</a></li>
+                        <li><a href="approach.html#research-modes" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Research Modes</a></li>
+                        <li><a href="approach.html#cati" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">CATI</a></li>
+                        <li><a href="approach.html#capi" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">CAPI</a></li>
+                        <li><a href="approach.html#sms" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">SMS Surveys</a></li>
+                        <li><a href="approach.html#online-data" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Online Data Collection</a></li>
+                        <li><a href="approach.html#quality" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Quality Assurance</a></li>
+                    </ul>
+                </li>
+
+                <!-- Our Services Dropdown -->
+                <li class="relative dropdown group rounded-lg">
+                    <a href="services.html" class="text-gray-600 hover:text-blue-600 transition duration-300 flex items-center rounded-lg">
+                        Our Services
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </a>
+                    <ul class="dropdown-menu absolute left-0 mt-2 w-max min-w-[250px] bg-white border border-gray-200 rounded-md shadow-lg py-2 z-20 rounded-lg">
+                        <li><a href="services.html#brand-tracking" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Brand Tracking</a></li>
+                        <li><a href="services.html#concept-testing" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Concept Testing</a></li>
+                        <li><a href="services.html#customer-satisfaction" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Customer Satisfaction</a></li>
+                        <li><a href="services.html#advertising" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Advertising Testing</a></li>
+                        <li><a href="services.html#market-tracking" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Market Tracking</a></li>
+                        <li><a href="services.html#product-development" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">New Product Development</a></li>
+                        <li><a href="services.html#employee-satisfaction" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Employee Satisfaction</a></li>
+                        <li><a href="services.html#usage-habit" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Usage & Habit Studies</a></li>
+                        <li><a href="services.html#pricing" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Pricing Test</a></li>
+                        <li><a href="services.html#transcription" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Transcription/Translation</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="coverage.html" class="text-gray-600 hover:text-blue-600 transition duration-300 rounded-lg">Coverage</a></li>
+                <li><a href="media_news.html" class="text-gray-600 hover:text-blue-600 transition duration-300 rounded-lg">Media/News</a></li>
+                <!-- <li><a href="contact.html" class="text-gray-600 hover:text-blue-600 transition duration-300 rounded-lg">Contact</a></li> -->
+            </ul>
+            <a href="contact.html">
+                <button class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300 shadow-md">
+                    Contact
+                </button>
+            </a>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Image Slider and Animated Text -->
+    <section class="relative h-screen flex items-center justify-center text-white overflow-hidden">
+        <!-- Slider Images -->
+        <div class="absolute inset-0 w-full h-full">
+            <img src="images/hero-1.jpg" class="slide active w-full h-full object-cover rounded-lg" />
+            <img src="images/hero-2.jpg" class="slide hidden w-full h-full object-cover rounded-lg" />
+            <img src="images/hero-3.jpg" class="slide hidden w-full h-full object-cover rounded-lg" />
+        </div>
+        
+        <div class="absolute inset-0 bg-black opacity-50 rounded-lg"></div>
+        
+        <!-- Slider Text Content -->
+        <div class="slider-text-content absolute inset-0 flex items-center justify-center z-10 text-center px-4 rounded-lg">
+            <div class="text-slide active-text-content rounded-lg" data-index="0">
+                <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-4 animate-fadeInUp rounded-lg">
+                    Leading Market Research in Africa
+                </h1>
+                <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto animate-fadeInUp rounded-lg">
+                    Leveraging mobile technology and on-ground expertise to deliver reliable, relevant insights across diverse African markets.
+                </p>
+                <a href="approach.html">
+                    <button class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition duration-300 shadow-lg animate-fadeInUp rounded-lg">
+                        Explore Our Approach
+                    </button>
+                </a>
+            </div>
+            <div class="text-slide rounded-lg" data-index="1">
+                <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-4 animate-fadeInUp rounded-lg">
+                    Unlocking African Market Potential
+                </h1>
+                <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto animate-fadeInUp rounded-lg">
+                    Delivering precise, data-driven strategies for businesses expanding across the continent.
+                </p>
+                <a href="services.html">
+                    <button class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition duration-300 shadow-lg animate-fadeInUp rounded-lg">
+                        Discover Solutions
+                    </button>
+                </a>
+            </div>
+            <div class="text-slide rounded-lg" data-index="2">
+                <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-4 animate-fadeInUp rounded-lg">
+                    Your Partner in African Insights
+                </h1>
+                <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto animate-fadeInUp rounded-lg">
+                    Comprehensive research and analytics tailored to your unique market needs.
+                </p>
+                <a href="contact.html">
+                    <button class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition duration-300 shadow-lg animate-fadeInUp rounded-lg">
+                        Get a Quote
+                    </button>
+                </a>
+            </div>
+        </div>
+
+        <!-- Slider Navigation - Previous Button -->
+        <button id="prevBtn" class="absolute left-4 p-3 bg-white bg-opacity-30 rounded-full cursor-pointer hover:bg-opacity-50 transition duration-300 hidden md:block z-20 rounded-lg">
+            &lt;
+        </button>
+        <!-- Slider Navigation - Next Button -->
+        <button id="nextBtn" class="absolute right-4 p-3 bg-white bg-opacity-30 rounded-full cursor-pointer hover:bg-opacity-50 transition duration-300 hidden md:block z-20 rounded-lg">
+            &gt;
+        </button>
+
+        <!-- Slider Navigation - Dots -->
+        <div id="dotContainer" class="absolute bottom-8 left-1/2 -translate-x-1/2 flex space-x-2 z-20 rounded-lg">
+            <!-- Dots will be generated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Original Introduction Section (now only the initial text from a2.png) -->
+    <section class="py-20 bg-white rounded-lg">
+        <div class="container mx-auto px-4 text-center rounded-lg">
+            <span class="text-blue-600 text-sm font-medium uppercase tracking-wider rounded-lg">Welcome to Prime Global Insights</span>
+            <h2 class="text-4xl font-bold mt-4 mb-6 rounded-lg">
+                Transforming Data Into Strategic Intelligence
+            </h2>
+            <p class="text-lg max-w-3xl mx-auto text-gray-600 rounded-lg">
+                Prime Global Insights is a leading market research and data analytics agency based in Nigeria,
+                dedicated to delivering accurate, actionable, and industry-leading insights across Africa. We empower
+                businesses, governments, and NGOs to make informed, data-driven decisions.
+            </p>
+        </div>
+    </section>
+
+    <!-- New "About Us" Section (Starts with Discover Our Capabilities and has gradient background) -->
+    <section class="py-20 bg-about-gradient text-white rounded-lg">
+        <div class="container mx-auto px-4 text-center rounded-lg">
+            <h3 class="text-3xl font-bold mt-16 mb-8 rounded-lg">
+                Discover Our Capabilities
+            </h3>
+            <p class="text-lg text-white mb-12 rounded-lg">
+                Explore our comprehensive research solutions and market coverage across Africa
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 rounded-lg">
+                <!-- About Us Card -->
+                <div class="bg-white p-8 rounded-lg shadow-md flex flex-col items-center text-center hover:shadow-lg transition duration-300 rounded-lg">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4 rounded-lg">
+                        <!-- Placeholder for icon -->
+                        <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-3 text-gray-800 rounded-lg">About Us</h4>
+                    <p class="text-gray-600 mb-4 rounded-lg">Your trusted market research partner across Africa, delivering accurate and actionable insights.</p>
+                    <ul class="text-left text-gray-700 mb-6 w-full rounded-lg">
+                        <li class="flex items-center mb-2 rounded-lg">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            Pan-African expertise
+                        </li>
+                        <li class="flex items-center mb-2 rounded-lg">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            Quality assurance
+                        </li>
+                        <li class="flex items-center rounded-lg">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            Local insights
+                        </li>
+                    </ul>
+                    <a href="about.html">
+                        <button class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300 shadow-md flex items-center rounded-lg">
+                            Learn More
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </a>
+                </div>
+
+                <!-- Our Approach Card -->
+                <div class="bg-white p-8 rounded-lg shadow-md flex flex-col items-center text-center hover:shadow-lg transition duration-300 rounded-lg">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4 rounded-lg">
+                        <!-- Placeholder for icon -->
+                        <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM7 9a1 1 0 100-2 1 1 0 000 2zm3 0a1 1 0 100-2 1 1 0 000 2zm3 0a1 1 0 100-2 1 1 0 000 2zm-6 3a1 1 0 100-2 1 1 0 000 2zm3 0a1 1 0 100-2 1 1 0 000 2zm3 0a1 1 0 100-2 1 1 0 000 2z"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-3 text-gray-800 rounded-lg">Our Approach</h4>
+                    <p class="text-gray-600 mb-4 rounded-lg">Innovative research methodologies combining technology with on-ground expertise.</p>
+                    <ul class="text-left text-gray-700 mb-6 w-full rounded-lg">
+                        <li class="flex items-center mb-2 rounded-lg">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            CATI & CAPI
+                        </li>
+                        <li class="flex items-center mb-2 rounded-lg">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            Mobile surveys
+                        </li>
+                        <li class="flex items-center rounded-lg">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            Quality assurance
+                        </li>
+                    </ul>
+                    <a href="approach.html">
+                        <button class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300 shadow-md flex items-center rounded-lg">
+                            Learn More
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </a>
+                </div>
+
+                <!-- Our Services Card -->
+                <div class="bg-white p-8 rounded-lg shadow-md flex flex-col items-center text-center hover:shadow-lg transition duration-300 rounded-lg">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4 rounded-lg">
+                        <!-- Placeholder for icon -->
+                        <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 001.414 1.414L10 16.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.293a1 1 0 00-1.414-1.414L10 9.586 7.707 7.293a1 1 0 00-1.414 1.414L8.586 11 6.293 13.293a1 1 0 001.414 1.414L10 12.414l2.293 2.293a1 1 0 001.414-1.414L11.414 11l2.293-2.293z" clip-rule="evenodd"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-3 text-gray-800 rounded-lg">Our Services</h4>
+                    <p class="text-gray-600 mb-4 rounded-lg">Comprehensive research solutions from brand tracking to product development.</p>
+                    <ul class="text-left text-gray-700 mb-6 w-full rounded-lg">
+                        <li class="flex items-center mb-2 rounded-lg">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            Brand tracking
+                        </li>
+                        <li class="flex items-center mb-2 rounded-lg">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            Customer satisfaction
+                        </li>
+                        <li class="flex items-center rounded-lg">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            Market research
+                        </li>
+                    </ul>
+                    <a href="services.html">
+                        <button class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300 shadow-md flex items-center rounded-lg">
+                            Learn More
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </a>
+                </div>
+
+                <!-- Coverage Card -->
+                <div class="bg-white p-8 rounded-lg shadow-md flex flex-col items-center text-center hover:shadow-lg transition duration-300 rounded-lg">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4 rounded-lg">
+                        <!-- Placeholder for icon -->
+                        <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18H4v-3a4 4 0 014-4h4a4 4 0 014 4v3z"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-3 text-gray-800 rounded-lg">Coverage</h4>
+                    <p class="text-gray-600 mb-4 rounded-lg">Serving markets across Nigeria, Cameroon, Ghana, and Benin Republic.</p>
+                    <ul class="text-left text-gray-700 mb-6 w-full rounded-lg">
+                        <li class="flex items-center mb-2 rounded-lg">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            4 countries
+                        </li>
+                        <li class="flex items-center mb-2 rounded-lg">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            200M+ reach
+                        </li>
+                        <li class="flex items-center rounded-lg">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            15+ languages
+                        </li>
+                    </ul>
+                    <a href="coverage.html">
+                        <button class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300 shadow-md flex items-center rounded-lg">
+                            Learn More
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Research Solutions (a4.png) -->
+    <section class="py-20 bg-white rounded-lg">
+        <div class="container mx-auto px-4 text-center rounded-lg">
+            <span class="text-blue-600 text-sm font-medium uppercase tracking-wider rounded-lg">Featured Services</span>
+            <h2 class="text-4xl font-bold mt-4 mb-6 rounded-lg">
+                Popular Research Solutions
+            </h2>
+            <p class="text-lg max-w-3xl mx-auto text-gray-600 mb-12 rounded-lg">
+                Discover some of our most requested research services that help businesses make
+                informed decisions across African markets.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 rounded-lg">
+                <!-- Brand Tracking Card -->
+                <div class="bg-white p-8 rounded-lg shadow-md flex flex-col items-center text-center hover:shadow-lg transition duration-300 rounded-lg">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4 rounded-lg">
+                        <!-- Placeholder for icon -->
+                        <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM13 7a2 2 0 00-2-2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2h-2zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-3 rounded-lg">Brand Tracking</h4>
+                    <p class="text-gray-600 rounded-lg">
+                        Real-time insights into brand performance and competitor activity across multiple markets.
+                    </p>
+                </div>
+                <!-- Concept Testing Card -->
+                <div class="bg-white p-8 rounded-lg shadow-md flex flex-col items-center text-center hover:shadow-lg transition duration-300 rounded-lg">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4 rounded-lg">
+                        <!-- Placeholder for icon -->
+                        <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11 15a4 4 0 10-4 4v1a1 1 0 11-2 0v-1a6 6 0 1110 0v1a1 1 0 11-2 0v-1zm-.5-7.77a.75.75 0 10-1.5 0v3.5a.75.75 0 001.5 0v-3.5z" clip-rule="evenodd"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-3 rounded-lg">Concept Testing</h4>
+                    <p class="text-gray-600 rounded-lg">
+                        Measure consumer reactions and identify effective marketing strategies for new products.
+                    </p>
+                </div>
+                <!-- Customer Satisfaction Card -->
+                <div class="bg-white p-8 rounded-lg shadow-md flex flex-col items-center text-center hover:shadow-lg transition duration-300 rounded-lg">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4 rounded-lg">
+                        <!-- Placeholder for icon -->
+                        <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-3 rounded-lg">Customer Satisfaction</h4>
+                    <p class="text-gray-600 rounded-lg">
+                        Understand and improve customer experiences with actionable satisfaction insights.
+                    </p>
+                </div>
+            </div>
+            <a href="services.html">
+                <button class="bg-blue-600 text-white px-8 py-3 mt-12 rounded-lg hover:bg-blue-700 transition duration-300 shadow-lg flex items-center mx-auto rounded-lg">
+                    View All Services
+                    <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </button>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Pan-African Research Network (a5.png) -->
+    <section class="py-20 bg-gray-50 rounded-lg">
+        <div class="container mx-auto px-4 text-center rounded-lg">
+            <span class="text-blue-600 text-sm font-medium uppercase tracking-wider rounded-lg">Our Coverage</span>
+            <h2 class="text-4xl font-bold mt-4 mb-6 rounded-lg">
+                Pan-African Research Network
+            </h2>
+            <p class="text-lg max-w-3xl mx-auto text-gray-600 mb-12 rounded-lg">
+                Prime Global Insights operates across key African markets including Nigeria, Cameroon, Ghana, and
+                Benin Republic, delivering local expertise with international standards.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center items-center space-y-8 md:space-y-0 md:space-x-16 mb-12 rounded-lg">
+                <div class="text-center rounded-lg">
+                    <p class="text-5xl font-bold text-blue-600 rounded-lg">4</p>
+                    <p class="text-lg text-gray-700 rounded-lg">Countries</p>
+                </div>
+                <div class="text-center rounded-lg">
+                    <p class="text-5xl font-bold text-blue-600 rounded-lg">200M+</p>
+                    <p class="text-lg text-gray-700 rounded-lg">Population Reach</p>
+                </div>
+                <div class="text-center rounded-lg">
+                    <p class="text-5xl font-bold text-blue-600 rounded-lg">15+</p>
+                    <p class="text-lg text-gray-700 rounded-lg">Languages</p>
+                </div>
+            </div>
+            <a href="coverage.html">
+                <button class="bg-white text-blue-600 px-8 py-3 rounded-lg hover:bg-blue-100 transition duration-300 shadow-md flex items-center mx-auto rounded-lg">
+                    Explore Our Coverage
+                    <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </button>
+            </a>
+        </div>
+    </section>
+
+    <!-- Call to Action Section (a5.png - bottom part) -->
+    <section class="py-20 bg-hero-gradient text-white text-center rounded-lg">
+        <div class="container mx-auto px-4 rounded-lg">
+            <h2 class="text-4xl font-bold mb-6 rounded-lg">
+                Ready to Transform Your Business with Data-Driven Insights?
+            </h2>
+            <p class="text-lg max-w-3xl mx-auto mb-12 rounded-lg">
+                Partner with Prime Global Insights to unlock the power of comprehensive market research and make
+                informed decisions that drive growth across African markets.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-4 rounded-lg">
+                <a href="contact.html">
+                    <button class="bg-white text-blue-600 px-8 py-3 rounded-lg hover:bg-gray-100 transition duration-300 shadow-lg flex items-center justify-center rounded-lg">
+                        Get Started Today
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                </a>
+                <a href="approach.html">
+                    <button class="bg-transparent border border-white text-white px-8 py-3 rounded-lg hover:bg-white hover:text-blue-600 transition duration-300 shadow-lg rounded-lg">
+                        Learn More
+                    </button>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section (a6.png) -->
+    <footer class="bg-gray-800 text-gray-300 py-16 rounded-lg">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12 rounded-lg">
+            <!-- Company Info -->
+            <div class="rounded-lg">
+                <!-- <h3 class="text-blue-600 font-bold text-xl mb-4 rounded-lg">Prime Global Insights</h3> -->
+                <a href="index.html">
+                    <img src="images/logo-white.png" alt="Prime Global Insights Logo" class="h-10 rounded-lg">
+                </a>
+                <p class="text-gray-400 mb-4 rounded-lg">
+                    Your trusted market research partner in Africa, delivering accurate, actionable, and
+                    industry-leading insights across the continent.
+                </p>
+                <div class="flex items-center mb-2 rounded-lg">
+                    <svg class="w-5 h-5 text-gray-400 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path></svg>
+                    <span>Lagos, Nigeria</span>
+                </div>
+                <div class="flex items-center mb-2 rounded-lg">
+                    <svg class="w-5 h-5 text-gray-400 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path></svg>
+                    <span>info@primeglobalinsights.com</span>
+                </div>
+                <div class="flex items-center rounded-lg">
+                    <svg class="w-5 h-5 text-gray-400 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.774a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path></svg>
+                    <span>+234 (0) 123 456 7890</span>
+                </div>
+            </div>
+
+            
+            <!-- Our Services Links -->
+            <div class="rounded-lg">
+                <h3 class="text-white font-semibold mb-4 rounded-lg">Our Services</h3>
+                <ul class="space-y-2 rounded-lg">
+                    <li><a href="service.html#brand-tracking" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Brand Tracking</a></li>
+                    <li><a href="service.html#concept-testing" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Concept Testing</a></li>
+                    <li><a href="service.html#customer-satisfaction" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Customer Satisfaction</a></li>
+                    <li><a href="service.html#advertising-testing" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Advertising Testing</a></li>
+                    <li><a href="service.html#market-tracking" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Market Tracking</a></li>
+                    <li><a href="service.html#new-product-development" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">New Product Development</a></li>
+                    <li><a href="service.html#employee-satisfaction" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Employee Satisfaction</a></li>
+                    <li><a href="service.html#usage-habit-studies" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Usage & Habit Studies</a></li>
+                    <li><a href="service.html#pricing-test" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Pricing Test</a></li>
+                    <li><a href="service.html#transcription-translation" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Transcription/Translation</a></li>
+                </ul>
+            </div>
+
+            <!-- Our Approach Links -->
+            <div class="rounded-lg">
+                <h3 class="text-white font-semibold mb-4 rounded-lg">Our Approach</h3>
+                <ul class="space-y-2 rounded-lg">
+                    <li><a href="approach.html#research-solutions" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Research Solutions</a></li>
+                    <li><a href="approach.html#research-modes" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Research Modes</a></li>
+                    <li><a href="approach.html#cati" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">CATI</a></li>
+                    <li><a href="approach.html#capi" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">CAPI</a></li>
+                    <li><a href="approach.html#sms-surveys" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">SMS Surveys</a></li>
+                    <li><a href="approach.html#online-data-collection" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Online Data Collection</a></li>
+                    <li><a href="approach.html#quality-assurance" class="text-gray-400 hover:text-white transition duration-300 rounded-lg">Quality Assurance</a></li>
+                </ul>
+            </div>
+
+            <!-- Connect With Us & Request Quote -->
+            <div class="rounded-lg">
+                <h3 class="text-white font-semibold mb-4 rounded-lg">Connect With Us</h3>
+                <p class="text-gray-400 mb-4 rounded-lg">
+                    Stay updated with the latest market insights and research trends across Africa.
+                </p>
+                <div class="flex space-x-4 mb-6 rounded-lg">
+                    <!-- Social Media Icons (placeholders) -->
+                    <a href="#" class="w-10 h-10 bg-gray-700 text-gray-300 flex items-center justify-center rounded-full hover:bg-blue-600 transition duration-300 rounded-lg">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 0C4.477 0 0 4.477 0 10c0 4.991 3.656 9.126 8.438 9.879V13.879H6.843v-3.238h1.595V8.58c0-1.674.964-2.585 2.516-2.585.751 0 1.55.134 1.55.134v1.706h-.869c-.838 0-1.1.52-1.1 1.058v1.272h1.905l-.305 3.238h-1.6V19.88C16.344 19.126 20 14.991 20 10c0-5.523-4.477-10-10-10z" clip-rule="evenodd"></path></svg>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-gray-700 text-gray-300 flex items-center justify-center rounded-full hover:bg-blue-600 transition duration-300 rounded-lg">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M16.345 3.107a4.986 4.986 0 00-3.466-1.077c-1.748 0-3.267.896-4.053 2.518-.465.98-.67 2.08-.67 3.313 0 3.737 2.217 6.183 5.483 6.183 2.112 0 3.518-.945 3.518-2.618 0-1.125-.632-1.928-1.703-2.315-.818-.32-2.112-.676-2.112-.676s.484-1.385.484-2.174c0-.75-.386-1.517-1.125-1.517-.615 0-1.025.438-1.025 1.157 0 .807.41 1.48.91 2.227l.175.29c-.066.02-.127.03-.191.04-.61.16-.948.51-.948.51s-.363-.78-.363-1.63c0-1.1.72-2.03 2.15-2.03 1.05 0 1.95.73 1.95 2.22 0 1.63-.59 2.52-2.33 2.52-1.378 0-2.34-1.1-2.34-2.56 0-.85.34-1.44.82-1.8.48-.36.79-.47.98-.56.63-.16 1.09-.27 1.09-.27s-1.01-.06-1.89.41-1.34 1.3-1.34 2.87c0 1.1.28 2.06.85 2.76.57.7 1.53 1.07 2.75 1.07 2.06 0 3.42-1.22 3.42-3.13 0-1.53-.87-2.33-2.22-2.73z"></path></svg>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-gray-700 text-gray-300 flex items-center justify-center rounded-full hover:bg-blue-600 transition duration-300 rounded-lg">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.632 5.093c.27.27.42.637.42 1.026v9.762c0 .389-.15.756-.42 1.026-.27.27-.637.42-1.026.42H3.394c-.389 0-.756-.15-1.026-.42-.27-.27-.42-.637-.42-1.026V6.119c0-.389.15-.756.42-1.026.27-.27.637-.42 1.026-.42h13.212c.389 0 .756.15 1.026.42zM10 8.019a2 2 0 100 4 2 2 0 000-4z"></path></svg>
+                    </a>
+                </div>
+                <a href="contact.html">
+                    <button class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300 shadow-md">
+                        Request Quote
+                    </button>
+                </a>
+            </div>
+        </div>
+
+
+        <div class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-500 text-sm rounded-lg">
+            &copy; 2025 Prime Global Insights. All rights reserved.
+            <div class="mt-4 space-x-4 rounded-lg">
+                <a href="#" class="hover:text-white transition duration-300 rounded-lg">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition duration-300 rounded-lg">Terms of Service</a>
+                <a href="#" class="hover:text-white transition duration-300 rounded-lg">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const textSlides = document.querySelectorAll('.text-slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const dotContainer = document.getElementById('dotContainer');
+        let currentSlide = 0;
+
+        // Function to show a specific slide and its corresponding text
+        function showSlide(index) {
+            // Hide all slides and text content
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+                slide.classList.add('hidden');
+            });
+            textSlides.forEach(textSlide => {
+                textSlide.classList.remove('active-text-content');
+                // Ensure non-active slides are explicitly hidden
+                // by removing all 'active' related classes and adding the 'hidden' related ones
+            });
+
+            // Show the selected slide and text content
+            slides[index].classList.remove('hidden');
+            slides[index].classList.add('active');
+            textSlides[index].classList.add('active-text-content'); // Add active for display and animation
+
+            // Reset and apply animation to text elements
+            textSlides[index].querySelectorAll('.animate-fadeInUp').forEach(el => {
+                el.classList.remove('animate-fadeInUp'); // Remove to reset animation
+                void el.offsetWidth; // Trigger reflow
+                el.classList.add('animate-fadeInUp'); // Add to restart animation
+            });
+
+            updateDots(index);
+        }
+
+        // Function to go to the next slide
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        // Function to go to the previous slide
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        // Function to create and update navigation dots
+        function updateDots(activeIndex) {
+            dotContainer.innerHTML = ''; // Clear existing dots
+            slides.forEach((_, i) => {
+                const dot = document.createElement('span');
+                dot.classList.add('dot');
+                if (i === activeIndex) {
+                    dot.classList.add('active');
+                }
+                dot.addEventListener('click', () => showSlide(i));
+                dotContainer.appendChild(dot);
+            });
+        }
+
+        // Event Listeners for navigation buttons
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+
+        // Initialize the slider
+        document.addEventListener('DOMContentLoaded', () => {
+            showSlide(currentSlide);
+            // Auto-advance slider every 5 seconds
+            setInterval(nextSlide, 5000);
+
+            // Handle active navigation link on click
+            const navLinksContainer = document.querySelector('.nav-links-container');
+            if (navLinksContainer) {
+                navLinksContainer.addEventListener('click', function(event) {
+                    const target = event.target.closest('a');
+                    if (target && target.closest('li') && !target.closest('.dropdown-menu')) {
+                        // Remove active class from all links
+                        navLinksContainer.querySelectorAll('a').forEach(link => {
+                            link.classList.remove('active-nav-link');
+                        });
+
+                        // Add active class to the clicked link
+                        target.classList.add('active-nav-link');
+                    } else if (target && target.closest('.dropdown-menu')) {
+                        // If a dropdown item is clicked, also highlight its parent dropdown toggle
+                        navLinksContainer.querySelectorAll('a').forEach(link => {
+                            link.classList.remove('active-nav-link');
+                        });
+                        const parentDropdownToggle = target.closest('.dropdown').querySelector('a');
+                        if (parentDropdownToggle) {
+                             parentDropdownToggle.classList.add('active-nav-link');
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
